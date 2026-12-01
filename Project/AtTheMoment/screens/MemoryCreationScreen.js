@@ -22,7 +22,9 @@ import getData from "../store/storage/get-storage";
 export default function MemoryCreationScreen({ route }) {
   // Set up date
   const dateObj = new Date();
-  const currentDate = `${dateObj.getFullYear()}-${dateObj.getMonth() + 1}-${dateObj.getDate()}`;
+  const day = dateObj.getDate() > 9 ? dateObj.getDate() : ('0' + dateObj.getDate());
+  const month = dateObj.getMonth() + 1 > 9 ? dateObj.getMonth() + 1 : ('0' + dateObj.getMonth() + 1);
+  const currentDate = `${dateObj.getFullYear()}-${month}-${day}`;
 
   // Selection handlers
   const [memoryTitle, setMemoryTitle] = useState("");

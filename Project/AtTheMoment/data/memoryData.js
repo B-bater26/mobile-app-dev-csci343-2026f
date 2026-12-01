@@ -1,31 +1,49 @@
-// Made with help from https://stackoverflow.com/questions/48194482/react-native-return-all-json-data-in-asyncstorage in resources_used
+// Made with help from https://stackoverflow.com/questions/48194482/react-native-return-all-json-data-in-asyncstorage 
+// and https://stackoverflow.com/questions/3605214/javascript-add-leading-zeroes-to-date in resources_used
 import Memories from "../models/memories";
 import getData from "../store/storage/get-storage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 /* Data storage for Memories */
 
-function createMemories(keyList) { 
+function createMemories(keyList) {
+  let memoryStorage = [];
+  if (keyList.length > 0) {
     for (let i = 0; i < keyList.length; i++) {
-        console.log(keyList[i]);
+      const dateId = (keyList[i][0]);
+      const memoryData = JSON.parse(keyList[i][1]);
+      memoryStorage.push(new Memories(
+        dateId,
+        memoryData.header,
+        memoryData.date,
+        memoryData.moods,
+        memoryData.body,
+        memoryData.imageUrl
+      ));
+      
     }
+  }
+  return memoryStorage;
 }
+
+
 
 export async function keyCollection() {
-    try {
-      const keyList = await AsyncStorage.getAllKeys();
-      const keyListResult = await AsyncStorage.multiGet(keyList);
-      console.log(keyListResult);
-      createMemories(keyListResult);
-    } catch (e) {
-        console.error(e);
-    }
-    console.log("Done")
+  try {
+    const keyList = await AsyncStorage.getAllKeys();
+    const keyListResult = await AsyncStorage.multiGet(keyList);
+    console.log("Key list result:")
+    console.log(keyListResult);
+    const memories = createMemories(keyListResult);
+    return memories;
+  } catch (e) {
+    console.error(e);
+    return []
+  }
+  console.log("Done");
 }
 
-export const MEMORIES = [
-  
-];
+export const MEMORIES = keyCollection();
 
 /*
 new Memories(

@@ -4,7 +4,7 @@ import { keyCollection } from "../data/memoryData";
 
 export default function MemoryListScreen() {
   // Screen set up
-  keyCollection();
+  MEMORIES = keyCollection();
   const displayedMemories = MEMORIES;
   return <List items={displayedMemories} />;
 }
