@@ -1,9 +1,13 @@
-import { View, Text, StyleSheet, Image } from "react-native";
+// Help with storage deletion from https://stackoverflow.com/questions/47571976/how-to-remove-an-item-from-asyncstorage-in-react-native found in resources_used
+import { View, Text, StyleSheet, Image, Pressable } from "react-native";
 import { MEMORIES } from "../data/memoryData";
 import { useLayoutEffect } from "react";
 import HeartButton from "../components/HeartButton";
 import { useContext } from "react";
 import { CoreContext } from "../store/context/core-context";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Ionicons } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
 
 import Colors from "../constants/colors";
 
@@ -42,6 +46,19 @@ export default function MemoryDetailsScreen(props) {
     });
   }, [props.navigation, changeCoreStatusHandler]);
 
+  // Delete Button
+  async function deleteItem() {
+    try {
+      await AsyncStorage.removeItem(selectedMemory.id);
+      props.navigation.navigate("DrawerScreen", {
+        screen: "Memories",
+        params: { screen: "MemoryList", params: { reloadNeeded: true } },
+      });
+    } catch (e) {
+      console.log("Error in deleting: ", e);
+    }
+  }
+
   return (
     <View style={styles.itemContainer}>
       <View style={styles.imageContainer}>
@@ -59,6 +76,12 @@ export default function MemoryDetailsScreen(props) {
 
       <View style={styles.infoContainer}>
         <Text style={styles.body}>{selectedMemory.body}</Text>
+      </View>
+
+      <View style={styles.deleteButton}>
+        <Pressable onPress={deleteItem}>
+          <Ionicons name="trash" size={30} color="red" />
+        </Pressable>
       </View>
     </View>
   );
@@ -112,4 +135,7 @@ const styles = StyleSheet.create({
     color: "white",
     width: "75%",
   },
+  deleteButton: {
+    position: "relative",
+  }
 });

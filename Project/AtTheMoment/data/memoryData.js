@@ -3,6 +3,7 @@
 // https://react-native-async-storage.github.io/2.0/Usage/ in resources_used
 import Memories from "../models/memories";
 import getData from "../store/storage/get-storage";
+import storeData from "../store/storage/store-storage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 /* Data storage for Memories */
@@ -26,6 +27,30 @@ function createMemories(keyList) {
       );
     }
   } else {
+    storeData("2026-10-25", {
+      header: "My first job",
+      date: "2026-10-25",
+      moods: "Nervous",
+      body: "I got my first job today... it feels fake tbh. I want to suceed, but im scared i wont be able to.",
+      imageUrl:
+        "https://cdn.pixabay.com/photo/2016/11/23/14/45/coding-1853305_1280.jpg",
+    });
+    storeData("2026-11-08", {
+      header: "Lost my Bike Today",
+      date: "2026-11-08",
+      moods: "Sad",
+      body: "",
+      imageUrl:
+        "https://cdn.pixabay.com/photo/2018/11/26/10/43/ally-3839139_1280.jpg",
+    });
+    storeData("2026-11-09", {
+      header: "Saw the Sunrise Today",
+      date: "2026-11-09",
+      moods: "Happy",
+      body: "I was off today, but I want to better myself. So I woke up early and walked for 30 minutes. I saw the sunrise.",
+      imageUrl:
+        "https://cdn.pixabay.com/photo/2016/10/18/21/22/beach-1751455_1280.jpg",
+    });
     memoryStorage.push(
       new Memories(
         "2026-10-25",
