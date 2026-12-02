@@ -1,6 +1,7 @@
+// Some of the useEffect code was assisted with https://react.dev/reference/react/useEffect found in resources_used
 import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
-import { StyleSheet} from "react-native";
+import { useEffect, useState } from "react";
+import { StyleSheet } from "react-native";
 import * as SplashScreen from "expo-splash-screen";
 import * as Font from "expo-font";
 import { NavigationContainer } from "@react-navigation/native";
@@ -17,6 +18,8 @@ import MemoryListScreen from "./screens/MemoryListScreen";
 import CoreMemoriesScreen from "./screens/CoreMemoriesScreen";
 import CameraModal from "./modals/CameraModal";
 import CoreContextProvider from "./store/context/core-context";
+import { keyCollection } from "./data/memoryData";
+import { MEMORIES } from "./data/memoryData";
 
 // Default App Settings
 SplashScreen.preventAutoHideAsync();
@@ -106,6 +109,7 @@ function TabsNavigator() {
           ),
           tabBarLabel: "Memory List",
         }}
+        initialParams={{ reloadNeeded: false }}
       />
 
       <Tabs.Screen
@@ -118,7 +122,7 @@ function TabsNavigator() {
           ),
           tabBarLabel: "Memory Creation",
         }}
-        initialParams={{uri: null}}
+        initialParams={{ uri: null }}
       />
 
       <Tabs.Screen
@@ -138,17 +142,26 @@ function TabsNavigator() {
 
 // Default App Functions
 export default function App() {
-  const [loaded] = Font.useFonts({
+  const [loadedFonts] = Font.useFonts({
     Normal: require("./assets/fonts/AgravePro-VariableFont_wght.ttf"),
   });
 
+  const [loadedStorage, setLoadedStorage] = useState(false);
+
   useEffect(() => {
-    if (loaded) {
+    keyCollection().then((memoryResult) => {
+      if (!loadedStorage) {
+        MEMORIES.length = 0;
+        MEMORIES.push(...memoryResult);
+        setLoadedStorage(true);
+      }
+    });
+    if (loadedFonts && loadedStorage) {
       SplashScreen.hideAsync();
     }
-  }, [loaded]);
+  }, [loadedFonts, loadedStorage]);
 
-  if (!loaded) {
+  if (!loadedFonts || !loadedStorage) {
     return null;
   }
   return (
@@ -197,3 +210,55 @@ export default function App() {
   );
 }
 
+/*
+In the syllabus it says I should cite any time I use AI recommended code.
+While none of the code is AI generated, I greatly struggled with useEffect,
+and could not find any sources online that helped me understand the way I needed
+it to work here. I showed Claude (https://claude.ai/chat) the useEffect and surrounding code,
+and it recommened using MEMORIES.push(...memoryResult), which I didn't even think about:
+
+"Mutate it instead of replacing it (if it's an object or array)
+
+js
+// array
+MEMORIES.length = 0;
+MEMORIES.push(...memoryResult);
+
+// or object
+Object.assign(MEMORIES, memoryResult);
+
+This works because you're changing the contents, not reassigning the binding. However, React won't re-render when it changes.
+
+Your current effect also has a separate problem: it calls keyCollection() again every time loadedFonts changes. Splitting the loading 
+into its own effect with [] dependencies, as in Option 1, fixes that.
+
+If components need to react when memories change, Option 1 combined with a Context provider is the cleanest choice."
+
+The prompt was just a snippet of the code and explaination:
+MEMORIES is a component from another file and is imported as default const. This is app.js.
+[Error: Uncaught (in promise, id: 0): "ReferenceError: Property 'MEMORIES' doesn't exist"]
+useEffect(() => {
+    keyCollection().then((memoryResult) => {
+      if (!loadedStorage) {
+        MEMORIES = memoryResult;
+        setLoadedStorage(true);
+        
+      }
+    });
+    if (loadedFonts && loadedStorage) {
+      SplashScreen.hideAsync();
+    }
+  }, [loadedFonts, loadedStorage]);
+
+  if (!loadedFonts || !loadedStorage) {
+    return null;
+  }
+
+
+
+---
+I see now that I was assigning essentially a list to my constant MEMORIES, and that ... would handle the assignment to the list rather
+than overwriting the list itself. Since we have talked about useEffect, (...), and loading in class, I feel this doesn't violate the "advanced
+topics" issue noted in the syllabus, but I just want to make sure I documented everything.
+
+*/

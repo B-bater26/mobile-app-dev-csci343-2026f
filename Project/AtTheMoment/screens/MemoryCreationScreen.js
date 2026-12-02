@@ -12,9 +12,9 @@ import { RadioGroup } from "react-native-radio-buttons-group";
 import { useState, useMemo, useEffect } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { Alert } from "react-native";
-import { MEMORIES } from "../data/memoryData";
-import Memories from "../models/memories";
 
+import Memories from "../models/memories";
+import { MEMORIES } from "../data/memoryData";
 import Colors from "../constants/colors";
 import storeData from "../store/storage/store-storage";
 import getData from "../store/storage/get-storage";
@@ -22,9 +22,41 @@ import getData from "../store/storage/get-storage";
 export default function MemoryCreationScreen({ route }) {
   // Set up date
   const dateObj = new Date();
-  const day = dateObj.getDate() > 9 ? dateObj.getDate() : ('0' + dateObj.getDate());
-  const month = dateObj.getMonth() + 1 > 9 ? dateObj.getMonth() + 1 : ('0' + dateObj.getMonth() + 1);
+  const day =
+    dateObj.getDate() > 9 ? dateObj.getDate() : "0" + dateObj.getDate();
+  const month =
+    dateObj.getMonth() + 1 > 9
+      ? dateObj.getMonth() + 1
+      : "0" + (dateObj.getMonth() + 1);
   const currentDate = `${dateObj.getFullYear()}-${month}-${day}`;
+
+  // Check if date is already in the storage
+  
+  // Create Alert Button
+  const alertDate = () =>
+    Alert.alert(
+      "Could Not Start Memory Entry",
+      `You have already made a date for ${currentDate}. Delete it or wait until the start of the next day`,
+      [
+        {
+          text: "Ok",
+          onPress: () =>
+            navigation.navigate("DrawerScreen", {
+              screen: "Memories",
+              params: { screen: "MemoryList", params: { reloadNeeded: false } },
+            }),
+        },
+      ],
+    );
+
+  // Check to make sure the date is not already made
+  const dayChecker = MEMORIES.find((memoryItem) => {
+    return memoryItem.date === currentDate;
+  });
+
+  if (dayChecker) {
+    alertDate();
+  }
 
   // Selection handlers
   const [memoryTitle, setMemoryTitle] = useState("");
@@ -112,7 +144,10 @@ export default function MemoryCreationScreen({ route }) {
       setMemoryTitle("");
       setMemoryText("");
       setSelectedMood(0);
-      navigation.navigate("MemoryList");
+      navigation.navigate("DrawerScreen", {
+        screen: "Memories",
+        params: { screen: "MemoryList", params: { reloadNeeded: true } },
+      });
     } else {
       alertEmpty();
     }

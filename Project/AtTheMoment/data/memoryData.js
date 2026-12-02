@@ -1,5 +1,6 @@
-// Made with help from https://stackoverflow.com/questions/48194482/react-native-return-all-json-data-in-asyncstorage 
-// and https://stackoverflow.com/questions/3605214/javascript-add-leading-zeroes-to-date in resources_used
+// Made with help from https://stackoverflow.com/questions/48194482/react-native-return-all-json-data-in-asyncstorage
+// and https://stackoverflow.com/questions/3605214/javascript-add-leading-zeroes-to-date and
+// https://react-native-async-storage.github.io/2.0/Usage/ in resources_used
 import Memories from "../models/memories";
 import getData from "../store/storage/get-storage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -8,67 +9,82 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 function createMemories(keyList) {
   let memoryStorage = [];
+  console.log("Key list length: " + keyList.length);
   if (keyList.length > 0) {
     for (let i = 0; i < keyList.length; i++) {
-      const dateId = (keyList[i][0]);
+      const dateId = keyList[i][0];
       const memoryData = JSON.parse(keyList[i][1]);
-      memoryStorage.push(new Memories(
-        dateId,
-        memoryData.header,
-        memoryData.date,
-        memoryData.moods,
-        memoryData.body,
-        memoryData.imageUrl
-      ));
-      
+      memoryStorage.push(
+        new Memories(
+          dateId,
+          memoryData.header,
+          memoryData.date,
+          memoryData.moods,
+          memoryData.body,
+          memoryData.imageUrl,
+        ),
+      );
     }
+  } else {
+    memoryStorage.push(
+      new Memories(
+        "2026-10-25",
+        "My first job",
+        "2026-10-25",
+        "Nervous",
+        "I got my first job today... it feels fake tbh. I want to suceed, but im scared i wont be able to.",
+        "https://cdn.pixabay.com/photo/2016/11/23/14/45/coding-1853305_1280.jpg",
+      ),
+    );
+    memoryStorage.push(
+      new Memories(
+        "2026-11-08",
+        "Lost my Bike Today",
+        "2026-11-08",
+        "Sad",
+        "",
+        "https://cdn.pixabay.com/photo/2018/11/26/10/43/ally-3839139_1280.jpg",
+      ),
+    );
+    memoryStorage.push(
+      new Memories(
+        "2026-11-09",
+        "Saw the Sunrise Today",
+        "2026-11-09",
+        "Happy",
+        "I was off today, but I want to better myself. So I woke up early and walked for 30 minutes. I saw the sunrise.",
+        "https://cdn.pixabay.com/photo/2016/10/18/21/22/beach-1751455_1280.jpg",
+      ),
+    );
   }
   return memoryStorage;
 }
-
-
 
 export async function keyCollection() {
   try {
     const keyList = await AsyncStorage.getAllKeys();
     const keyListResult = await AsyncStorage.multiGet(keyList);
-    console.log("Key list result:")
+    console.log("Key list result:");
     console.log(keyListResult);
     const memories = createMemories(keyListResult);
     return memories;
   } catch (e) {
     console.error(e);
-    return []
+    return [];
   }
-  console.log("Done");
 }
 
-export const MEMORIES = keyCollection();
+export const MEMORIES = [];
 
 /*
 new Memories(
-    "2026-10-25",
-    "My first job",
-    "2026-10-25",
-    "Nervous",
-    "I got my first job today... it feels fake tbh. I want to suceed, but im scared i wont be able to.",
-    "https://cdn.pixabay.com/photo/2016/11/23/14/45/coding-1853305_1280.jpg",
+    ,
   ),
   new Memories(
-    "2026-11-08",
-    "Lost my Bike Today",
-    "2026-11-08",
-    "Sad",
-    "",
-    "https://cdn.pixabay.com/photo/2018/11/26/10/43/ally-3839139_1280.jpg",
+    
   ),
   new Memories(
-    "2026-11-09",
-    "Saw the Sunrise Today",
-    "2026-11-09",
-    "Happy",
-    "I was off today, but I want to better myself. So I woke up early and walked for 30 minutes. I saw the sunrise.",
-    "https://cdn.pixabay.com/photo/2016/10/18/21/22/beach-1751455_1280.jpg",
+    
   ),
 
 */
