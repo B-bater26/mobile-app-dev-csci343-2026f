@@ -8,9 +8,11 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 /* Data storage for Memories */
 
+// Genereate Memory List
 function createMemories(keyList) {
+
+  // For each item in keyList, parse the JSON of its values and create a new Memories object and send it to memoryStorage list
   let memoryStorage = [];
-  console.log("Key list length: " + keyList.length);
   if (keyList.length > 0) {
     for (let i = 0; i < keyList.length; i++) {
       const dateId = keyList[i][0];
@@ -27,6 +29,7 @@ function createMemories(keyList) {
       );
     }
   } else {
+    // If nothing is in storage, create these three samples in storage and in memory data
     storeData("2026-10-25", {
       header: "My first job",
       date: "2026-10-25",
@@ -85,12 +88,11 @@ function createMemories(keyList) {
   return memoryStorage;
 }
 
+// Key collection function that gets keys and creates a memory list with them
 export async function keyCollection() {
   try {
     const keyList = await AsyncStorage.getAllKeys();
     const keyListResult = await AsyncStorage.multiGet(keyList);
-    console.log("Key list result:");
-    console.log(keyListResult);
     const memories = createMemories(keyListResult);
     return memories;
   } catch (e) {

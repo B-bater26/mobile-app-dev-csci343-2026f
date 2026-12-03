@@ -1,5 +1,12 @@
 // Help with storage deletion from https://stackoverflow.com/questions/47571976/how-to-remove-an-item-from-asyncstorage-in-react-native found in resources_used
-import { View, Text, StyleSheet, Image, Pressable } from "react-native";
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  Pressable,
+  ScrollView,
+} from "react-native";
 import { MEMORIES } from "../data/memoryData";
 import { useLayoutEffect } from "react";
 import HeartButton from "../components/HeartButton";
@@ -18,6 +25,13 @@ export default function MemoryDetailsScreen(props) {
   // Set up ID information
   const memoryid = props.route.params.id;
   const selectedMemory = MEMORIES.find((memory) => memory.id === memoryid);
+
+  // Prevent Crash from old modal that might be deleted
+  if (!selectedMemory) {
+    return (
+      <></>
+    )
+  }
 
   // Determine if Core
   const memoryIsCore = coreMemoriesCtx.ids.includes(memoryid);
@@ -64,18 +78,21 @@ export default function MemoryDetailsScreen(props) {
       <View style={styles.imageContainer}>
         <Image style={styles.image} source={{ uri: selectedMemory.imageUrl }} />
       </View>
+      <View style={styles.scrollContainer}>
+        <ScrollView>
+          <View style={styles.infoContainer}>
+            <Text style={styles.header}>{selectedMemory.header}</Text>
+          </View>
 
-      <View style={styles.infoContainer}>
-        <Text style={styles.header}>{selectedMemory.header}</Text>
-      </View>
+          <View style={styles.infoContainer}>
+            <Text style={styles.date}>{selectedMemory.date}</Text>
+            <Text style={styles.mood}>{selectedMemory.moods}</Text>
+          </View>
 
-      <View style={styles.infoContainer}>
-        <Text style={styles.date}>{selectedMemory.date}</Text>
-        <Text style={styles.mood}>{selectedMemory.moods}</Text>
-      </View>
-
-      <View style={styles.infoContainer}>
-        <Text style={styles.body}>{selectedMemory.body}</Text>
+          <View style={styles.infoContainer}>
+            <Text style={styles.body}>{selectedMemory.body}</Text>
+          </View>
+        </ScrollView>
       </View>
 
       <View style={styles.deleteButton}>
@@ -105,8 +122,10 @@ const styles = StyleSheet.create({
     resizeMode: "cover",
     borderRadius: 7,
   },
+  scrollContainer: {
+    flex: 5,
+  },
   infoContainer: {
-    flex: 1,
     alignItems: "center",
     backgroundColor: Colors.accent500,
   },
@@ -137,5 +156,5 @@ const styles = StyleSheet.create({
   },
   deleteButton: {
     position: "relative",
-  }
+  },
 });

@@ -61,11 +61,11 @@ export default function CameraModal() {
     <View style={styles.rootContainer}>
       <CameraView style={styles.cameraStyle} facing={facing} ref={camera} />
       <View style={styles.buttonContainer}>
-        <TouchableOpacity style={styles.flipButton} onPress={toggleCameraFace}>
-          <Entypo name="cycle" size={30} color="grey" />
-        </TouchableOpacity>
         <TouchableOpacity style={styles.photoButton} onPress={takePhoto}>
           <Entypo name="circle" size={30} color="grey" />
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.flipButton} onPress={toggleCameraFace}>
+          <Entypo name="cycle" size={30} color="grey" />
         </TouchableOpacity>
       </View>
     </View>
@@ -92,9 +92,12 @@ const styles = StyleSheet.create({
     width: "100%",
     paddingHorizontal: 64,
   },
-  flipButton: {
+  photoButton: {
     flex: 1,
     alignItems: "center",
+  },
+  flipButton: {
+    flex: 1
   },
   text: {
     fontSize: 24,
