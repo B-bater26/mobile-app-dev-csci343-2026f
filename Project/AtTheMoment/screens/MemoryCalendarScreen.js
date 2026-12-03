@@ -26,6 +26,25 @@ export default function MemoryCalendarScreen() {
     }
   }
 
+  // Set up dates
+  const markedDatesObject = {
+    values: {
+      [selected]: {
+        selected: true,
+        selectedDotColor: "red",
+      },
+    },
+  };
+  for (let i = 0; i < MEMORIES.length; i++) {
+    markedDatesObject.values[MEMORIES[i].date] = {
+        marked: true,
+        dotColor: "red",
+        selected: selected === MEMORIES[i].date,
+        selectedDotColor: "red",
+      }
+  }
+  console.log(markedDatesObject.values)
+
   // Pressed date to memory handler
   function dateToMemoryHandler(day) {
     const memoryOnDay = MEMORIES.find((memoryItem) => {
@@ -53,12 +72,7 @@ export default function MemoryCalendarScreen() {
             const memory = dateToMemoryHandler(day.dateString);
             navigateToDay(memory);
           }}
-          markedDates={{
-            [selected]: {
-              selected: true,
-              selectedDotColor: "red",
-            },
-          }}
+          markedDates={markedDatesObject.values}
         />
       </View>
       <View style={styles.textContainer}>

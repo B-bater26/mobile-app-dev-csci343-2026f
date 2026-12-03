@@ -13,6 +13,8 @@ export default function MemoryItem(props) {
     });
   }
 
+  
+
   return (
     <View
       style={[

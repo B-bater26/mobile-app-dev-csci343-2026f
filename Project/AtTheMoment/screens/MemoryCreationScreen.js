@@ -31,7 +31,7 @@ export default function MemoryCreationScreen({ route }) {
   const currentDate = `${dateObj.getFullYear()}-${month}-${day}`;
 
   // Check if date is already in the storage
-  
+
   // Create Alert Button
   const alertDate = () =>
     Alert.alert(
@@ -112,7 +112,7 @@ export default function MemoryCreationScreen({ route }) {
   const alertEmpty = () =>
     Alert.alert(
       "Could Not Save Memory",
-      "Your memory must have a title to be saved.",
+      "Your memory must have a title and image to be saved.",
       [
         {
           text: "Ok",
@@ -130,20 +130,20 @@ export default function MemoryCreationScreen({ route }) {
   // If you have a title, create new Memory and return home
 
   function returnHandler() {
-    if (memoryTitle.trim().length > 0) {
+    if (memoryTitle.trim().length > 0 || !route.params.uri) {
       console.log("params:", route.params);
-
       // Store Data at Date
       storeData(`${currentDate}`, {
         header: `${memoryTitle}`,
         date: `${currentDate}`,
         moods: `${moodSelectors[selectedMood].label}`,
-        body: `${memoryText}`,
+        body: entry ? `${memoryText}` : "",
         imageUrl: `${route.params.uri}`,
       });
       setMemoryTitle("");
       setMemoryText("");
-      setSelectedMood(0);
+      setSelectedMood("");
+      {{uri: null}}
       navigation.navigate("DrawerScreen", {
         screen: "Memories",
         params: { screen: "MemoryList", params: { reloadNeeded: true } },
@@ -154,59 +154,74 @@ export default function MemoryCreationScreen({ route }) {
   }
 
   // Return input areas for screen
-  return (
-    <View style={styles.rootContainer}>
-      <View style={styles.itemContainer}>
-        <TextInput
-          onChangeText={setMemoryTitle}
-          placeholder="Title Your Memory"
-          style={styles.memoryTitle}
-        />
-      </View>
-      <View style={styles.itemContainer}>
-        <RadioGroup
-          radioButtons={moodSelectors}
-          onPress={setSelectedMood}
-          selectedId={selectedMood}
-          layout="row"
-        ></RadioGroup>
-      </View>
-      <View style={styles.itemContainer}>
-        <Switch
-          onValueChange={onSetEntry}
-          value={entry}
-          thumbColor={entry ? Colors.primary300 : Colors.primary500}
-          trackColor={{ false: "#767577", true: "#d2ddf0" }}
-        />
-      </View>
-      <View style={styles.itemContainer}>
-        <TextInput
-          onChangeText={setMemoryText}
-          placeholder="Describe Your Memory"
-          style={styles.memoryText}
-          readOnly={!entry}
-          editable={entry}
-        />
-      </View>
-      <View style={styles.itemContainer}>
-        <Pressable
-          android_ripple={{ color: Colors.accent800 }}
-          onPress={cameraHandler}
-        >
-          <Text>Take Memory Picture</Text>
-        </Pressable>
-      </View>
+  if (route.params.uri) {
+    return (
+      <View style={styles.rootContainer}>
+        <View style={styles.itemContainer}>
+          <Pressable
+            android_ripple={{ color: Colors.accent800 }}
+            onPress={cameraHandler}
+          >
+            <Text>Take Memory Picture</Text>
+          </Pressable>
+        </View>
+        <View style={styles.itemContainer}>
+          <TextInput
+            onChangeText={setMemoryTitle}
+            placeholder="Title Your Memory"
+            style={styles.memoryTitle}
+          />
+        </View>
+        <View style={styles.itemContainer}>
+          <RadioGroup
+            radioButtons={moodSelectors}
+            onPress={setSelectedMood}
+            selectedId={selectedMood}
+            layout="row"
+          ></RadioGroup>
+        </View>
+        <View style={styles.itemContainer}>
+          <Switch
+            onValueChange={onSetEntry}
+            value={entry}
+            thumbColor={entry ? Colors.primary300 : Colors.primary500}
+            trackColor={{ false: "#767577", true: "#d2ddf0" }}
+          />
+        </View>
+        <View style={styles.itemContainer}>
+          <TextInput
+            onChangeText={setMemoryText}
+            placeholder="Describe Your Memory"
+            style={styles.memoryText}
+            readOnly={!entry}
+            editable={entry}
+          />
+        </View>
 
-      <View style={styles.itemContainer}>
-        <Pressable
-          android_ripple={{ color: Colors.accent800 }}
-          onPress={returnHandler}
-        >
-          <Text>Create Memory</Text>
-        </Pressable>
+        <View style={styles.itemContainer}>
+          <Pressable
+            android_ripple={{ color: Colors.accent800 }}
+            onPress={returnHandler}
+          >
+            <Text>Create Memory</Text>
+          </Pressable>
+        </View>
       </View>
-    </View>
-  );
+    );
+  } else {
+    return (
+      <View style={styles.rootContainer}>
+        <View style={styles.itemContainer}>
+          <Pressable
+            android_ripple={{ color: Colors.accent800 }}
+            onPress={cameraHandler}
+          >
+            <Text>Take Memory Picture</Text>
+          </Pressable>
+        </View>
+      </View>
+    )
+  }
 }
 
 const styles = StyleSheet.create({
