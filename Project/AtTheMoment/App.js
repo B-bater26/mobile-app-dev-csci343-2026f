@@ -43,7 +43,7 @@ function DrawerNavigator() {
         headerTintColor: "white",
         headerTitleStyle: {
           fontFamily: "Normal",
-          fontSize: 40,
+          fontSize: 30,
           color: Colors.accent300,
         },
         sceneContainerStyle: { backgroundColor: Colors.accent500 },
@@ -86,8 +86,8 @@ function TabsNavigator() {
     <Tabs.Navigator
       screenOptions={{
         tabBarShowLabel: false,
-        tabBarActiveBackgroundColor: "rgba(205, 206, 206, 0.76)",
-        tabBarActiveTintColor: Colors.accent300,
+        tabBarActiveBackgroundColor: "rgba(119, 126, 126, 0.45)",
+        tabBarActiveTintColor: Colors.accent800,
         tabBarInactiveTintColor: Colors.primary300,
         tabBarLabelStyle: {
           fontSize: 12,
@@ -144,6 +144,7 @@ function TabsNavigator() {
 export default function App() {
   const [loadedFonts] = Font.useFonts({
     Normal: require("./assets/fonts/AgravePro-VariableFont_wght.ttf"),
+    Written: require("./assets/fonts/LobsterTwo-Regular.ttf")
   });
 
   const [loadedStorage, setLoadedStorage] = useState(false);

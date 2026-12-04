@@ -20,7 +20,7 @@ export default function MemoryItem(props) {
     <View
       style={[
         styles.itemContainer,
-        { backgroundColor: props.listIndex % 2 == 0 ? Colors.accent300 : Colors.accent500 },
+        { backgroundColor: props.listIndex % 2 == 0 ? "#c09e83" : Colors.accent500 },
       ]}
     >
       <Pressable onPress={selectedListHandler}>

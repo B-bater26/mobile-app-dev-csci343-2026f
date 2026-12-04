@@ -28,10 +28,15 @@ export default function CameraModal() {
   if (!permission.granted) {
     return (
       <View style={styles.rootContainer}>
-        <Text style={styles.notifyMessage}>
-          Please enable your camera permissions to take a memory picture
-        </Text>
-        <Button onPress={requestPermission} title="Grant Camera Permissions" />
+        <View style={styles.notifyContainer}>
+          <Text style={styles.notifyMessage}>
+            Please enable your camera permissions to take a memory picture
+          </Text>
+          <Button
+            onPress={requestPermission}
+            title="Grant Camera Permissions"
+          />
+        </View>
       </View>
     );
   }
@@ -45,14 +50,10 @@ export default function CameraModal() {
   const takePhoto = async () => {
     if (camera.current) {
       const photo = await camera.current.takePictureAsync();
-      navigation.navigate(
-        "DrawerScreen",
-        {
-          screen: "Memories",
-          params: { screen: "MemoryCreation", params: { uri: photo.uri } },
-        }
-        
-      );
+      navigation.navigate("DrawerScreen", {
+        screen: "Memories",
+        params: { screen: "MemoryCreation", params: { uri: photo.uri } },
+      });
     }
   };
 
@@ -77,12 +78,19 @@ const styles = StyleSheet.create({
   rootContainer: {
     flex: 1,
     justifyContent: "center",
-    backgroundColor: Colors.primary300
+    backgroundColor: Colors.primary800,
+  },
+  notifyContainer: {
+    flex: 3,
+    justifyContent: "center",
+    alignItems: "center"
   },
   notifyMessage: {
     textAlign: "center",
     paddingBottom: 10,
-    color: "white"
+    color: "white",
+    textAlign: "center",
+    padding: 5
   },
   cameraStyle: {
     flex: 1,
@@ -93,7 +101,7 @@ const styles = StyleSheet.create({
     backgroundColor: "transparent",
     width: "100%",
     paddingHorizontal: 64,
-    flexDirection: "column"
+    flexDirection: "column",
   },
   photoButton: {
     flex: 1,
@@ -102,6 +110,6 @@ const styles = StyleSheet.create({
   flipButton: {
     flex: 1,
     alignItems: "center",
-    marginTop: 10
+    marginTop: 10,
   },
 });

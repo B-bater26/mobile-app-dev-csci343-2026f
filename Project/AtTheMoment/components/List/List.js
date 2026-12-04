@@ -2,6 +2,7 @@ import { View, StyleSheet, FlatList } from "react-native";
 import MemoryItem from "./MemoryItem";
 import Colors from "../../constants/colors";
 
+// List collects memory items for displaying to user
 export default function List(props) {
   // Function that renders memories from item data
   function renderMemoryItem(itemData) {
@@ -18,7 +19,7 @@ export default function List(props) {
   }
 
   return (
-    // REturn a FlatList of memory items
+    // REturn a FlatList of memory items 
     <View style={styles.container}>
       <FlatList
         data={props.items}

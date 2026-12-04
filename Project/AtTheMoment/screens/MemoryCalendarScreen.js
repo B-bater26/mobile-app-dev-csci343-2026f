@@ -86,7 +86,7 @@ export default function MemoryCalendarScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "black",
+    backgroundColor: Colors.primary500,
   },
   calendarContainer: {
     flex: 1,
@@ -102,6 +102,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     borderRadius: 5,
     marginTop: 25,
+    marginHorizontal: 15
   },
   text: {
     fontSize: 30,

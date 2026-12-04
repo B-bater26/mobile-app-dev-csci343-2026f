@@ -28,7 +28,7 @@ function createMemories(keyList) {
       );
     }
   } else {
-    // If nothing is in storage, create these three samples in storage and in memory data
+    // If nothing is in storage, create these three samples in storage and in memory data. This is for the purpose of a demo
     storeData("2026-10-25", {
       header: "My first job",
       date: "2026-10-25",
