@@ -14,10 +14,10 @@ import { useContext } from "react";
 import { CoreContext } from "../store/context/core-context";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { Ionicons } from "@expo/vector-icons";
-import { useNavigation } from "@react-navigation/native";
 
 import Colors from "../constants/colors";
 
+// Modal screen that contains memory details, core memory heart button, and delete button
 export default function MemoryDetailsScreen(props) {
   // Grab context from Cores
   const coreMemoriesCtx = useContext(CoreContext);
@@ -26,12 +26,7 @@ export default function MemoryDetailsScreen(props) {
   const memoryid = props.route.params.id;
   const selectedMemory = MEMORIES.find((memory) => memory.id === memoryid);
 
-  // Prevent Crash from old modal that might be deleted
-  if (!selectedMemory) {
-    return (
-      <></>
-    )
-  }
+  
 
   // Determine if Core
   const memoryIsCore = coreMemoriesCtx.ids.includes(memoryid);
@@ -59,6 +54,13 @@ export default function MemoryDetailsScreen(props) {
       },
     });
   }, [props.navigation, changeCoreStatusHandler]);
+
+  // Prevent Crash from old modal that might be deleted
+  if (!selectedMemory) {
+    return (
+      <></>
+    )
+  }
 
   // Delete Button
   async function deleteItem() {
@@ -108,14 +110,13 @@ const styles = StyleSheet.create({
   itemContainer: {
     paddingHorizontal: 5,
     paddingTop: 5,
-    marginBottom: 30,
     borderRadius: 7,
     backgroundColor: Colors.accent300,
     flex: 1,
   },
   imageContainer: {
     marginVertical: 10,
-    height: 300,
+    flex: 10,
   },
   image: {
     height: "100%",
@@ -123,7 +124,7 @@ const styles = StyleSheet.create({
     borderRadius: 7,
   },
   scrollContainer: {
-    flex: 5,
+    flex: 6,
   },
   infoContainer: {
     alignItems: "center",
@@ -152,9 +153,9 @@ const styles = StyleSheet.create({
     fontFamily: "Normal",
     paddingBottom: 5,
     color: "white",
-    width: "75%",
+    padding: 10
   },
   deleteButton: {
-    position: "relative",
+    margin: 10
   },
 });

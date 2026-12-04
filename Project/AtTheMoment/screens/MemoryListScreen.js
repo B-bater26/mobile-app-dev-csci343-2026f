@@ -1,7 +1,7 @@
 import List from "../components/List/List";
 import { MEMORIES } from "../data/memoryData";
 import { keyCollection } from "../data/memoryData";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useNavigation } from "@react-navigation/native";
 
 export default function MemoryListScreen({ route }) {
@@ -26,5 +26,10 @@ export default function MemoryListScreen({ route }) {
   if (!route.params.reloadNeeded) {
     const displayedMemories = MEMORIES;
     return <List items={displayedMemories} />;
+  } else {
+    return (
+      <>
+      </>
+    )
   }
 }

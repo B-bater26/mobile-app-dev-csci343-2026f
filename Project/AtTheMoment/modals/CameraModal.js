@@ -7,12 +7,13 @@ import { useState, useRef } from "react";
 import { Button, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { Entypo } from "@expo/vector-icons";
 import { useNavigation } from "@react-navigation/core";
+import Colors from "../constants/colors";
 
+// Camera modal for taking images
 export default function CameraModal() {
   // Set up states for camera
   const [facing, setFace] = useState("back");
   const [permission, requestPermission] = useCameraPermissions();
-  const [imageUri, setImageUri] = useState("");
   const camera = useRef(null);
 
   // Navigation set up
@@ -40,7 +41,7 @@ export default function CameraModal() {
     setFace((current) => (current === "back" ? "front" : "back"));
   }
 
-  // Take Picture
+  // Take Picture with picture async and navigate back to creation screen
   const takePhoto = async () => {
     if (camera.current) {
       const photo = await camera.current.takePictureAsync();
@@ -55,17 +56,17 @@ export default function CameraModal() {
     }
   };
 
-  // Return the Camera View
+  // Return the Camera View if permitted
 
   return (
     <View style={styles.rootContainer}>
       <CameraView style={styles.cameraStyle} facing={facing} ref={camera} />
       <View style={styles.buttonContainer}>
         <TouchableOpacity style={styles.photoButton} onPress={takePhoto}>
-          <Entypo name="circle" size={30} color="grey" />
+          <Entypo name="circle" size={30} color="white" />
         </TouchableOpacity>
         <TouchableOpacity style={styles.flipButton} onPress={toggleCameraFace}>
-          <Entypo name="cycle" size={30} color="grey" />
+          <Entypo name="cycle" size={20} color="white" />
         </TouchableOpacity>
       </View>
     </View>
@@ -76,10 +77,12 @@ const styles = StyleSheet.create({
   rootContainer: {
     flex: 1,
     justifyContent: "center",
+    backgroundColor: Colors.primary300
   },
   notifyMessage: {
     textAlign: "center",
     paddingBottom: 10,
+    color: "white"
   },
   cameraStyle: {
     flex: 1,
@@ -87,21 +90,18 @@ const styles = StyleSheet.create({
   buttonContainer: {
     position: "absolute",
     bottom: 64,
-    flexDirection: "row",
     backgroundColor: "transparent",
     width: "100%",
     paddingHorizontal: 64,
+    flexDirection: "column"
   },
   photoButton: {
     flex: 1,
     alignItems: "center",
   },
   flipButton: {
-    flex: 1
-  },
-  text: {
-    fontSize: 24,
-    fontWeight: "bold",
-    color: "white",
+    flex: 1,
+    alignItems: "center",
+    marginTop: 10
   },
 });

@@ -2,13 +2,12 @@
 // and https://stackoverflow.com/questions/3605214/javascript-add-leading-zeroes-to-date and
 // https://react-native-async-storage.github.io/2.0/Usage/ in resources_used
 import Memories from "../models/memories";
-import getData from "../store/storage/get-storage";
 import storeData from "../store/storage/store-storage";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 /* Data storage for Memories */
 
-// Genereate Memory List
+// Generate Memory List
 function createMemories(keyList) {
 
   // For each item in keyList, parse the JSON of its values and create a new Memories object and send it to memoryStorage list
@@ -50,7 +49,7 @@ function createMemories(keyList) {
       header: "Saw the Sunrise Today",
       date: "2026-11-09",
       moods: "Happy",
-      body: "I was off today, but I want to better myself. So I woke up early and walked for 30 minutes. I saw the sunrise.",
+      body: "I was off today, but I want to better myself. So I woke up early and walked for 30 minutes. I saw the sunrise. It was a moment of self reflection for the year, and I feel hopeful for the next.",
       imageUrl:
         "https://cdn.pixabay.com/photo/2016/10/18/21/22/beach-1751455_1280.jpg",
     });
@@ -80,7 +79,7 @@ function createMemories(keyList) {
         "Saw the Sunrise Today",
         "2026-11-09",
         "Happy",
-        "I was off today, but I want to better myself. So I woke up early and walked for 30 minutes. I saw the sunrise.",
+        "I was off today, but I want to better myself. So I woke up early and walked for 30 minutes. I saw the sunrise. It was a moment of self reflection for the year, and I feel hopeful for the next.",
         "https://cdn.pixabay.com/photo/2016/10/18/21/22/beach-1751455_1280.jpg",
       ),
     );
@@ -103,15 +102,3 @@ export async function keyCollection() {
 
 export const MEMORIES = [];
 
-/*
-new Memories(
-    ,
-  ),
-  new Memories(
-    
-  ),
-  new Memories(
-    
-  ),
-
-*/

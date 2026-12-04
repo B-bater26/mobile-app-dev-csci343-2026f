@@ -7,6 +7,7 @@ import { useNavigation } from "@react-navigation/native";
 import { View, Text, StyleSheet } from "react-native";
 import Colors from "../constants/colors";
 
+// Calendar screen to connect dates to memories
 export default function MemoryCalendarScreen() {
   // Set up calendar date selector
   const [selected, setSelected] = useState("");
@@ -35,15 +36,15 @@ export default function MemoryCalendarScreen() {
       },
     },
   };
+  // Add markers for dates with entry
   for (let i = 0; i < MEMORIES.length; i++) {
     markedDatesObject.values[MEMORIES[i].date] = {
-        marked: true,
-        dotColor: "red",
-        selected: selected === MEMORIES[i].date,
-        selectedDotColor: "red",
-      }
+      marked: true,
+      dotColor: "red",
+      selected: selected === MEMORIES[i].date,
+      selectedDotColor: "red",
+    };
   }
-  console.log(markedDatesObject.values)
 
   // Pressed date to memory handler
   function dateToMemoryHandler(day) {
@@ -74,9 +75,9 @@ export default function MemoryCalendarScreen() {
           }}
           markedDates={markedDatesObject.values}
         />
-      </View>
-      <View style={styles.textContainer}>
-        <Text style={styles.text}>{dateDisplay}</Text>
+        <View style={styles.textContainer}>
+          <Text style={styles.text}>{dateDisplay}</Text>
+        </View>
       </View>
     </View>
   );
@@ -93,14 +94,22 @@ const styles = StyleSheet.create({
   calendar: {
     borderWidth: 1,
     borderColor: Colors.primary500o8,
-    height: 350,
     width: "100%",
   },
   textContainer: {
-    flex: 1,
+    backgroundColor: Colors.accent500,
+    justifyContent: "center",
+    alignItems: "center",
+    borderRadius: 5,
+    marginTop: 25,
   },
   text: {
-    fontSize: 20,
+    fontSize: 30,
     color: Colors.primary300,
+    width: "100%",
+    paddingHorizontal: 5,
+    padding: 3,
+    fontFamily: "Normal",
+    textAlign: "center",
   },
 });

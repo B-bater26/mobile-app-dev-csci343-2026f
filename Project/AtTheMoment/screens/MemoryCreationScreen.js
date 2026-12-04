@@ -17,7 +17,6 @@ import Memories from "../models/memories";
 import { MEMORIES } from "../data/memoryData";
 import Colors from "../constants/colors";
 import storeData from "../store/storage/store-storage";
-import getData from "../store/storage/get-storage";
 
 export default function MemoryCreationScreen({ route }) {
   // Set up date

@@ -1,3 +1,4 @@
+// Image rendering was aided with https://dev.to/stan015/rendering-images-the-good-way-in-your-react-application-3fdl in resources_used
 import { useNavigation } from "@react-navigation/native";
 import { View, Text, StyleSheet, Image, Pressable } from "react-native";
 import Colors from "../../constants/colors";
@@ -14,12 +15,12 @@ export default function MemoryItem(props) {
   }
 
   
-
+  // Generate a memory item that is part of the list of memories in Memories/Core Memories
   return (
     <View
       style={[
         styles.itemContainer,
-        { backgroundColor: props.listIndex % 2 == 0 ? "#dfc18a" : "#e9d9bc" },
+        { backgroundColor: props.listIndex % 2 == 0 ? Colors.accent300 : Colors.accent500 },
       ]}
     >
       <Pressable onPress={selectedListHandler}>
@@ -46,18 +47,19 @@ const styles = StyleSheet.create({
     paddingTop: 5,
     marginBottom: 30,
     borderRadius: 7,
+    flex: 1
   },
   imageContainer: {
     marginVertical: 10,
-    height: 300,
+    flex: 1
   },
   image: {
-    height: "100%",
+    width: "100%",
     resizeMode: "cover",
     borderRadius: 7,
+    aspectRatio: 4/3
   },
   infoContainer: {
-    flex: 1,
     alignItems: "center",
   },
   header: {
@@ -73,3 +75,4 @@ const styles = StyleSheet.create({
     color: "white",
   },
 });
+

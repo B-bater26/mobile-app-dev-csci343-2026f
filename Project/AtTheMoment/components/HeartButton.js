@@ -7,13 +7,13 @@ export default function HeartButton(props) {
   if (props.isCore) {
     return (
       <Pressable onPress={props.onPress}>
-        <Ionicons name="heart" size={30} color="red" />
+        <Ionicons name="heart" size={30} color={Colors.heartColor} />
       </Pressable>
     );
   } else {
     return (
       <Pressable onPress={props.onPress}>
-        <Ionicons name="heart-outline" size={30} color="red" />
+        <Ionicons name="heart-outline" size={30} color={Colors.heartColor} />
       </Pressable>
     );
   }

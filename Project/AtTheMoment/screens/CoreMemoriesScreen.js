@@ -5,6 +5,7 @@ import List from "../components/List/List";
 import { MEMORIES } from "../data/memoryData";
 import Colors from "../constants/colors";
 
+// Collection of Core Memories in useContext
 export default function CoreMemoriesScreen() {
   // Declare Context for Cores
   const coreMemoriesCtx = useContext(CoreContext);
@@ -12,7 +13,7 @@ export default function CoreMemoriesScreen() {
     return coreMemoriesCtx.ids.includes(memoryItem.id);
   });
 
-  // Without Core Memories, let use know they can Select Core Memories
+  // Without Core Memories, let user know they can Select Core Memories
   if (coreMemories.length === 0) {
     return (
       <View style={styles.container}>
@@ -29,13 +30,15 @@ export default function CoreMemoriesScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "black",
+    backgroundColor: Colors.primary800,
     alignItems: "center",
     justifyContent: "center",
+    paddingHorizontal: 20,
   },
   text: {
     fontSize: 20,
-    fontWeight: "bold",
+    fontFamily: "Normal",
     color: Colors.primary300,
+    textAlign: "center",
   },
 });
