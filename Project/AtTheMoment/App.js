@@ -1,7 +1,6 @@
 // Some of the useEffect code was assisted with https://react.dev/reference/react/useEffect found in resources_used
 import { StatusBar } from "expo-status-bar";
 import { useEffect, useState } from "react";
-import { StyleSheet } from "react-native";
 import * as SplashScreen from "expo-splash-screen";
 import * as Font from "expo-font";
 import { NavigationContainer } from "@react-navigation/native";

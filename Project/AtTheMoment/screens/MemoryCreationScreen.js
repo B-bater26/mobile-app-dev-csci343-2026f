@@ -253,12 +253,12 @@ export default function MemoryCreationScreen({ route }) {
           />
         </View>
 
-        <View style={styles.creatMemoryContainer}>
+        <View style={styles.createMemoryContainer}>
           <Pressable
             android_ripple={{ color: Colors.accent800 }}
             onPress={returnHandler}
           >
-            <Text style={styles.creatMemoryText}>Create Memory</Text>
+            <Text style={styles.createMemoryText}>Create Memory</Text>
           </Pressable>
         </View>
       </View>
@@ -353,7 +353,7 @@ const styles = StyleSheet.create({
     fontSize: 25,
     padding: 10,
   },
-  creatMemoryContainer: {
+  createMemoryContainer: {
     marginVertical: 10,
     width: "75%",
     justifyContent: "center",
@@ -362,7 +362,7 @@ const styles = StyleSheet.create({
     borderWidth: 3,
     borderColor: Colors.primary500,
   },
-  creatMemoryText: {
+  createMemoryText: {
     fontFamily: "Normal",
     textAlign: "center",
     fontSize: 25,
